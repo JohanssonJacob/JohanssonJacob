@@ -25,12 +25,16 @@ function api(endpoint, {paginated=false, selector, allowEmpty=false} = {}) {
   });
 }
 
+// Matches the shields.io "flat" badges in the README: grey label and value, white text.
 function badge(count, repoCount, privateRepoCount, branches, date) {
-  const labelWidth = 164;
-  const valueWidth = String(count).length*7+14;
+  const label = 'commits';
+  const value = count.toLocaleString('en-US');
+  const textWidth = text => Math.round(text.length*6.6);
+  const labelWidth = textWidth(label)+12;
+  const valueWidth = textWidth(value)+12;
   const width = labelWidth+valueWidth;
-  const label = 'Commits (public + private)';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="20" role="img" aria-labelledby="title desc"><title id="title">${label}: ${count}</title><desc id="desc">Unique commits authored by ${owner}, with no date filter, across ${branches} current branches of ${repoCount} accessible repositories, including ${privateRepoCount} private repositories. Shared commit hashes count once. Updated ${date}.</desc><defs><clipPath id="clip"><rect width="${width}" height="20" rx="3"/></clipPath><linearGradient id="shine" x2="0" y2="100%"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-opacity=".08"/></linearGradient></defs><g clip-path="url(#clip)"><rect width="${labelWidth}" height="20" fill="#20252e"/><rect x="${labelWidth}" width="${valueWidth}" height="20" fill="#79c0ff"/><rect width="${width}" height="20" fill="url(#shine)"/></g><g font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle"><text x="${labelWidth/2}" y="14" fill="#fff">${label}</text><text x="${labelWidth+valueWidth/2}" y="14" fill="#111318">${count}</text></g></svg>`;
+  const text = (x, content) => `<text x="${x}" y="15" fill="#010101" fill-opacity=".3">${content}</text><text x="${x}" y="14" fill="#fff">${content}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="20" role="img" aria-labelledby="title desc"><title id="title">${label}: ${value}</title><desc id="desc">Unique commits authored by ${owner}, with no date filter, across ${branches} current branches of ${repoCount} accessible repositories, including ${privateRepoCount} private repositories. Shared commit hashes count once. Updated ${date}.</desc><defs><clipPath id="clip"><rect width="${width}" height="20" rx="3"/></clipPath><linearGradient id="shine" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient></defs><g clip-path="url(#clip)"><rect width="${labelWidth}" height="20" fill="#30363d"/><rect x="${labelWidth}" width="${valueWidth}" height="20" fill="#656d76"/><rect width="${width}" height="20" fill="url(#shine)"/></g><g font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">${text(labelWidth/2,label)}${text(labelWidth+valueWidth/2,value)}</g></svg>`;
 }
 
 async function update() {
