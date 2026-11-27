@@ -1,7 +1,6 @@
 Developer in Uppsala, Sweden.
 
-<img src="assets/badge-commits.svg" alt="Commits across public and private repositories">
-<img src="https://img.shields.io/badge/on_GitHub_since-2021-656d76?style=flat&labelColor=30363d" alt="On GitHub since 2021">
+<img src="assets/badge-commits.svg" alt="Commits across public and private repositories"> <img src="https://img.shields.io/badge/on_GitHub_since-2021-656d76?style=flat&labelColor=30363d" alt="On GitHub since 2021">
 
 **Currently working on**
 
